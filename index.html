@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>We The Flywheel</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --forest: #1C3A2B; --cream: #F9F7F3; --cream-dark: #EDE9E0;
+    --ink: #1a1a18; --muted: #6b6b62; --accent: #8fbe9a; --rule: rgba(28,58,43,0.15);
+  }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--ink); line-height: 1.6; max-width: 860px; margin: 0 auto; padding: 64px 48px 80px; }
+  .masthead { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 32px; border-bottom: 1.5px solid var(--forest); margin-bottom: 52px; }
+  .wordmark { font-family: 'Cormorant Garamond', serif; font-size: 13px; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: var(--forest); }
+  .badge { font-size: 10px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--cream); background: var(--forest); padding: 5px 12px; border-radius: 2px; }
+  .hero { margin-bottom: 56px; }
+  .hero-eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
+  .hero-headline { font-family: 'Cormorant Garamond', serif; font-size: 52px; font-weight: 300; line-height: 1.12; color: var(--forest); margin-bottom: 28px; max-width: 640px; }
+  .hero-headline em { font-style: italic; }
+  .hero-body p { font-size: 16px; font-weight: 300; color: var(--muted); max-width: 580px; line-height: 1.75; margin-bottom: 12px; }
+  .hero-body p:last-child { margin-bottom: 0; }
+  .section { margin-bottom: 52px; }
+  .section-label { font-size: 10px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--forest); margin-bottom: 24px; font-size: 12px; display: flex; align-items: center; gap: 12px; }
+  .section-label::after { content: ''; flex: 1; height: 0.5px; background: var(--rule); }
+  .products { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+  .product { background: var(--cream); padding: 24px 28px; }
+  .product:nth-child(5) { grid-column: 1 / -1; background: var(--forest); }
+  .product-num { font-size: 10px; font-weight: 500; letter-spacing: 0.16em; color: var(--muted); margin-bottom: 8px; display: block; }
+  .product:nth-child(5) .product-num { color: var(--accent); }
+  .product-name { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; color: var(--forest); margin-bottom: 8px; }
+  .product:nth-child(5) .product-name { color: var(--cream); }
+  .product-desc { font-size: 13px; font-weight: 300; color: var(--muted); line-height: 1.6; }
+  .product:nth-child(5) .product-desc { color: rgba(247,244,238,0.6); }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .step { border-top: 1.5px solid var(--forest); padding-top: 16px; }
+  .step-num { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 300; color: #B5C9BC; line-height: 1; margin-bottom: 10px; }
+  .step-title { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; color: var(--forest); margin-bottom: 6px; text-transform: uppercase; }
+  .step-desc { font-size: 12.5px; font-weight: 300; color: var(--muted); line-height: 1.55; }
+  .for-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .for-item { padding: 20px 24px; border: 0.5px solid var(--rule); border-left: 3px solid var(--forest); }
+  .for-title { font-size: 13px; font-weight: 500; color: var(--forest); margin-bottom: 4px; }
+  .for-desc { font-size: 12.5px; font-weight: 300; color: var(--muted); line-height: 1.5; }
+  .members { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+  .member { background: var(--cream); padding: 20px 22px; }
+  .member-vertical { font-size: 9.5px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); background: var(--forest); display: inline-block; padding: 3px 8px; border-radius: 2px; margin-bottom: 10px; }
+  .member-name { font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 4px; }
+  .member-desc { font-size: 12px; font-weight: 300; color: var(--muted); line-height: 1.5; }
+  .principles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .principle { display: flex; gap: 14px; align-items: flex-start; }
+  .principle-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--forest); margin-top: 6px; flex-shrink: 0; }
+  .principle-text { font-size: 13.5px; font-weight: 300; color: var(--ink); line-height: 1.55; }
+  .principle-text strong { font-weight: 500; color: var(--forest); }
+  .callout { background: var(--forest); padding: 36px 40px; display: flex; justify-content: space-between; align-items: center; gap: 32px; margin-top: 52px; }
+  .callout-text { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 300; color: var(--cream); line-height: 1.3; max-width: 480px; }
+  .callout-text em { font-style: italic; }
+  .callout-detail { font-size: 11px; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); white-space: nowrap; }
+  .footer { margin-top: 48px; padding-top: 24px; border-top: 0.5px solid var(--rule); display: flex; justify-content: space-between; }
+  .footer-left, .footer-right { font-size: 11px; color: var(--muted); font-weight: 300; }
+  @media print {
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    .section { break-inside: avoid; page-break-inside: avoid; }
+    .product { break-inside: avoid; page-break-inside: avoid; }
+    .products { break-inside: avoid; page-break-inside: avoid; }
+    .step { break-inside: avoid; page-break-inside: avoid; }
+    .steps { break-inside: avoid; page-break-inside: avoid; }
+    .for-item { break-inside: avoid; page-break-inside: avoid; }
+    .member { break-inside: avoid; page-break-inside: avoid; }
+    .members { break-inside: avoid; page-break-inside: avoid; }
+    .principle { break-inside: avoid; page-break-inside: avoid; }
+    .hero { break-inside: avoid; page-break-inside: avoid; }
+    .section-label { break-after: avoid; page-break-after: avoid; } body { padding: 32px 40px; } .callout { break-inside: avoid; } }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <span class="wordmark">We The Flywheel</span>
+  <span class="badge">Invite Only</span>
+</header>
+
+<div class="hero">
+  <p class="hero-eyebrow">Personal Brand Acceleration</p>
+  <h1 class="hero-headline">Turn expertise into <em>authority</em>. Authority into leverage.</h1>
+  <div class="hero-body">
+    <p>The Flywheel is a compounding personal brand system built for intellectuals, scientists, academics, policymakers, and technologists whose work deserves to be seen.</p>
+    <p>We make this possible by building their infrastructure — faster and better than anyone else. Every member who builds authority strengthens the trust signals of every other member in the network.</p>
+    <p>This is not a service. It is a compounding system.</p>
+  </div>
+</div>
+
+<div class="section">
+  <p class="section-label">What We Build</p>
+  <div class="products">
+    <div class="product">
+      <span class="product-num">01</span>
+      <p class="product-name">Build Site</p>
+      <p class="product-desc">AI-native, SEO-optimized, crawler-ready website. Your single source of truth for digital presence — built to be found, trusted, and converted. You own everything, with no lock-in.</p>
+    </div>
+    <div class="product">
+      <span class="product-num">02</span>
+      <p class="product-name">Growth Layer</p>
+      <p class="product-desc">The full backend engine: ads, analytics, link sculpting, lead generation, keyword strategy, and AI-driven content creation. Automated and always on.</p>
+    </div>
+    <div class="product">
+      <span class="product-num">03</span>
+      <p class="product-name">The Flywheel</p>
+      <p class="product-desc">The network layer. Strategic cross-endorsements, backlinks, and warm introductions between members — compounding credibility over time.</p>
+    </div>
+    <div class="product">
+      <span class="product-num">04</span>
+      <p class="product-name">Consulting</p>
+      <p class="product-desc">Premium human execution: content marketing, earned media, PR, social strategy, and advisory. For when the work needs a human hand.</p>
+    </div>
+    <div class="product">
+      <span class="product-num">05</span>
+      <p class="product-name">Data Engine</p>
+      <p class="product-desc">The intelligence layer beneath everything. Personal brand data, member performance metrics, and market signals compound into a first-party data asset that gets more valuable over time.</p>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <p class="section-label">How It Works</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <p class="step-title">Assessment</p>
+      <p class="step-desc">We audit where you stand: digital presence, authority signals, search visibility, and audience alignment. You get a Personal Brand Score and a clear picture of what's working and what isn't.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <p class="step-title">Brand Foundation</p>
+      <p class="step-desc">Your site is built in under 72 hours. SEO-optimized, conversion-ready, and entirely yours — no lock-in, no dependency.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <p class="step-title">Iteration</p>
+      <p class="step-desc">Three structured rounds of refinement before going live. We move fast and let real-world performance guide decisions rather than overbuilding before validation.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <p class="step-title">Growth Activation</p>
+      <p class="step-desc">Simultaneous growth across owned channels (SEO, social), earned channels (press, backlinks), and paid channels (Google Ads). Everything pointed at the same audience at the same time.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">05</div>
+      <p class="step-title">Network Activation</p>
+      <p class="step-desc">Your presence is connected into the member network — peer endorsements, strategic backlinks, warm introductions. This is the part no agency can replicate.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">06</div>
+      <p class="step-title">Continuous Compounding</p>
+      <p class="step-desc">Ongoing tracking across all signals. What works gets doubled down on. What doesn't, gets cut. The system keeps building.</p>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <p class="section-label">Who It's For</p>
+  <div class="for-grid">
+    <div class="for-item">
+      <p class="for-title">Intellectuals & Academics</p>
+      <p class="for-desc">Deep expertise that deserves a bigger audience and greater institutional influence.</p>
+    </div>
+    <div class="for-item">
+      <p class="for-title">Scientists & Conservationists</p>
+      <p class="for-desc">Critical work that needs public visibility to drive funding, policy, and awareness.</p>
+    </div>
+    <div class="for-item">
+      <p class="for-title">Policymakers & Civic Leaders</p>
+      <p class="for-desc">Authority and credibility that needs to scale beyond institutional channels.</p>
+    </div>
+    <div class="for-item">
+      <p class="for-title">Technologists & Strategists</p>
+      <p class="for-desc">Expertise-led professionals whose visibility should match the caliber of their work.</p>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <p class="section-label">Who We Work With</p>
+  <div class="members">
+    <div class="member">
+      <span class="member-vertical">Technology</span>
+      <p class="member-name">Thomas Prommer</p>
+      <p class="member-desc">Former Global SVP Engineering Adidas, CIO Sweetgreen. Site: prommer.net. Results: 4.9K impressions to 71 leads; #1 rankings in 4 languages.</p>
+    </div>
+    <div class="member">
+      <span class="member-vertical">Climate / Expedition</span>
+      <p class="member-name">Andi Cross</p>
+      <p class="member-desc">Impact Strategist, Expeditionist, Tec Diver. Runs Edges of Earth. Site: andicross.com. Results: site built in 72 hours; top-3 rankings within one week.</p>
+    </div>
+    <div class="member">
+      <span class="member-vertical">Politics / Civic</span>
+      <p class="member-name">Oliver Libby</p>
+      <p class="member-desc">Co-founder H/L Ventures. Founded Resolution Project (600+ fellows globally). Author: Strong Floor, No Ceiling. Site: oliverlibby.com.</p>
+    </div>
+    <div class="member">
+      <span class="member-vertical">Conservation</span>
+      <p class="member-name">Richard Vevers</p>
+      <p class="member-desc">Director Room 71, Woods Hole Oceanographic Institution. Emmy + Peabody winner, Chasing Coral. Site: richardvevers.com.</p>
+    </div>
+    <div class="member">
+      <span class="member-vertical">Health & Wellness</span>
+      <p class="member-name">Nicole Prommer</p>
+      <p class="member-desc">Licensed naturopath and sports scientist. Founder of Körper im Lot. Site: dr-nicoleprommer.de.</p>
+    </div>
+    <div class="member" style="background: var(--cream-dark); display: flex; align-items: center; justify-content: center;">
+      <p style="font-family: 'Cormorant Garamond', serif; font-size: 15px; font-weight: 300; font-style: italic; color: var(--muted); text-align: center; line-height: 1.5;">More case studies<br>in progress</p>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <p class="section-label">How We Operate</p>
+  <div class="principles">
+    <div class="principle">
+      <div class="principle-dot"></div>
+      <p class="principle-text"><strong>Understated excellence.</strong> Nothing excessive, everything considered. Premium by nature.</p>
+    </div>
+    <div class="principle">
+      <div class="principle-dot"></div>
+      <p class="principle-text"><strong>Speed with precision.</strong> What takes agencies months, we deliver in weeks without sacrificing quality.</p>
+    </div>
+    <div class="principle">
+      <div class="principle-dot"></div>
+      <p class="principle-text"><strong>Our members are our brand.</strong> The Flywheel is the system that elevates them, never the center of attention itself.</p>
+    </div>
+    <div class="principle">
+      <div class="principle-dot"></div>
+      <p class="principle-text"><strong>Compounding, not campaigns.</strong> Every cycle strengthens the next. Authority built here does not decay.</p>
+    </div>
+  </div>
+</div>
+
+<div class="callout">
+  <p class="callout-text">For people who care about making <em>catalytic change</em> — and whose digital presence should reflect that.</p>
+  <p class="callout-detail">wetheflywheel.com</p>
+</div>
+
+<div class="footer">
+  <p class="footer-left">We The Flywheel &mdash; April 2026</p>
+  <p class="footer-right">Confidential &mdash; Internal Reference</p>
+</div>
+
+</body>
+</html>
